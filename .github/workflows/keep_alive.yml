@@ -1,3 +1,4 @@
+
 name: Keep Supabase Alive
 
 on:
@@ -8,6 +9,15 @@ on:
 jobs:
   ping-supabase:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Send Ping to Supabase Database
-        run: curl -i -X GET "https://xjyexrodganxrewohdfi.supabase.co/rest/v1/fd_rates?select=count" -H "apikey:${{ secrets.SUPABASE_ANON_KEY }}" -H "Authorization:Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
+      - name: Ping Supabase Database
+        env:
+          SUPABASE_URL: https://xjyexrodganxrewohdfi.supabase.co
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+
+        run: |
+          curl --fail-with-body -sS \
+            "$SUPABASE_URL/rest/v1/fd_rates?select=count&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY"
