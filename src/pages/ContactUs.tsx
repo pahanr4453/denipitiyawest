@@ -267,9 +267,9 @@ export default function ContactUs({
                   <ContactCard
                     icon={<Mail />}
                     title="Email"
-                    value="info@denipitiyawest.lk"
+                    value="denipitiyawestsanasa11@gmail.com"
                     sub={isTamil ? 'எந்த நேரத்திலும் மின்னஞ்சல் அனுப்புங்கள்' : 'Send us an email anytime'}
-                    link="mailto:info@denipitiyawest.lk"
+                    link="mailto:denipitiyawestsanasa11@gmail.com"
                     accent="emerald"
                     isTamil={isTamil}
                   />
