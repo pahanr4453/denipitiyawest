@@ -105,21 +105,14 @@ export default function Navigation({
             type="button"
             onClick={handleSecretClick}
             aria-label="Denipitiya West Sanasa home"
-            className="group relative flex min-w-0 items-center gap-2.5 text-left outline-none"
+            className="group relative flex min-w-0 flex-col items-start justify-center text-left outline-none"
           >
-            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center sm:h-12 sm:w-12">
-              <img src="/sf.png" alt="Denipitiya West Sanasa logo" className="h-full w-full object-contain" />
-              <span className="christmas-logo-hat" aria-hidden="true">🎅</span>
+            <span className="relative block whitespace-nowrap text-[15px] font-black uppercase leading-none tracking-[-0.045em] text-slate-900 transition-colors duration-300 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300 sm:text-[17px]">
+              <span className="brand-santa-hat" aria-hidden="true" />
+              DENIPITIYA <span className="bg-gradient-to-r from-emerald-500 to-green-700 bg-clip-text text-transparent">WEST</span>
             </span>
-            <span className="relative min-w-0">
-              <span className="relative block whitespace-nowrap text-[13px] font-black uppercase leading-tight tracking-[-0.04em] text-slate-900 dark:text-white sm:text-base">
-                <span className="christmas-brand-hat" aria-hidden="true">🎅</span>
-                DENIPITIYA{' '}
-                <span className="bg-gradient-to-r from-emerald-500 to-green-700 bg-clip-text text-transparent">WEST</span>
-              </span>
-              <span className="mt-1 block text-[8px] font-bold uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400 sm:text-[9px] sm:tracking-[0.35em]">
-                {lang === 'si' ? 'සණස සමිතිය' : lang === 'ta' ? 'சனச சங்கம்' : 'SANASA SOCIETY'}
-              </span>
+            <span className="mt-2 block text-[9px] font-bold uppercase tracking-[0.28em] text-slate-500 dark:text-slate-400 sm:text-[10px] sm:tracking-[0.34em]">
+              {lang === 'si' ? 'සණස සමිතිය' : lang === 'ta' ? 'சனச சங்கம்' : 'SANASA SOCIETY'}
             </span>
           </button>
 
