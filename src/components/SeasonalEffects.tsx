@@ -84,7 +84,7 @@ export default function SeasonalEffects() {
     season === 'newyear' ? gold :
     season === 'avurudu' ? flowers : lanterns;
 
-  const symbols = ['✿', '❀', '✾', '🌸'];
+  const symbols = ['✿❄', '❀', '✾', '🌸'];
 
   return (
     <div className={`seasonal-overlay seasonal-${season}`} aria-hidden="true">
