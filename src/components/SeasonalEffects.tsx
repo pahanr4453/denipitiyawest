@@ -58,7 +58,7 @@ export default function SeasonalEffects() {
     return () => document.documentElement.classList.remove('season-christmas');
   }, [season]);
 
-  const snow = useMemo(() => makeParticles(125, 12), []);
+  const snow = useMemo(() => makeParticles(150, 25), []);
   const gold = useMemo(() => makeParticles(32, 23), []);
   const flowers = useMemo(() => makeParticles(28, 34), []);
   const lanterns = useMemo(() => makeParticles(20, 45), []);
@@ -70,7 +70,7 @@ export default function SeasonalEffects() {
     season === 'newyear' ? gold :
     season === 'avurudu' ? flowers : lanterns;
 
-  const symbols = ['✿', '❀', '✾', '🌸'];
+  const symbols = ['❄', '❀', '✾', '🌸'];
 
   return (
     <div className={`seasonal-overlay seasonal-${season}`} aria-hidden="true">
@@ -81,7 +81,7 @@ export default function SeasonalEffects() {
             <motion.span
               key={p.id}
               className={`seasonal-particle snow-particle ${p.id % 4 === 0 ? 'snowflake-particle' : ''}`}
-              style={{ left: `${p.left}%`, width: p.size, height: p.size, opacity: p.opacity, fontSize: `${p.size + 7}px` }}
+              style={{ left: `${p.left}%`, width: p.size, height: p.size, opacity: p.opacity, fontSize: `${p.size +15}px` }}
               initial={{ y: '-8vh', x: 0 }}
               animate={prefersReducedMotion ? { opacity: 0.45 } : {
                 y: '108vh',
