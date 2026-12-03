@@ -34,6 +34,7 @@ interface Dictionary {
 
 // --- PAGES & COMPONENTS ---
 import Navigation from './components/Navigation';
+import SeasonalEffects from './components/SeasonalEffects';
 import Home from './pages/Home';
 import AboutUs from './pages/AboutUs';
 import Rates from './pages/Rates';
@@ -325,6 +326,7 @@ export default function App() {
             animate={{ opacity: 1 }} 
             className="w-full relative"
           >
+            {!isAdminPage && <SeasonalEffects />}
             
             {!isAdminPage && (
               <>
@@ -372,37 +374,7 @@ export default function App() {
                   )}
                 </AnimatePresence>
                 
-                <motion.button 
-                  whileHover={{ scale: 1.05 }}
-                  onClick={() => setDarkMode(!darkMode)} 
-                  className={`w-14 h-14 shadow-2xl rounded-full flex items-center justify-center border transition-all duration-500 ${
-                    darkMode 
-                    ? 'bg-slate-900 border-white/10 text-yellow-400 shadow-yellow-500/10' 
-                    : 'bg-white border-slate-200 text-slate-600 shadow-xl shadow-slate-200'
-                  }`}
-                >
-                  {darkMode ? <Sun size={24} /> : <Moon size={24} />}
-                </motion.button>
 
-                <div className={`shadow-2xl rounded-[2rem] p-2 border flex flex-col gap-3 transition-all duration-500 ${
-                  darkMode 
-                  ? 'bg-slate-900/80 border-white/10 backdrop-blur-2xl' 
-                  : 'bg-white/90 border-slate-200 backdrop-blur-2xl'
-                }`}>
-                  {(['en', 'si', 'ta'] as const).map(l => (
-                    <button 
-                      key={l} 
-                      onClick={() => setLang(l)} 
-                      className={`w-11 h-11 rounded-full text-[10px] font-black transition-all flex items-center justify-center ${
-                        lang === l 
-                        ? 'bg-green-600 text-white shadow-lg shadow-green-900/20' 
-                        : 'text-slate-500 hover:text-green-500'
-                      }`}
-                    >
-                      {l.toUpperCase()}
-                    </button>
-                  ))}
-                </div>
               </motion.div>
             )}
 
