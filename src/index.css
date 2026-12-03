@@ -302,13 +302,13 @@ html.season-christmas .christmas-brand-hat {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .seasonal-overlay { opacity: 0.88; }
   html.season-christmas .brand-santa-hat { top: -12px; left: 43%; transform: scale(.88) rotate(-24deg); }
 }
 
 
 /* Refined page typography: retain hierarchy while avoiding oversized headings. */
-@media (min-width: 600px) {
+@media (min-width:550px) {
   main h1, section h1 { letter-spacing: -0.035em; }
 }
