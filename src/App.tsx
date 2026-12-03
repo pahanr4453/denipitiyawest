@@ -115,11 +115,11 @@ const LegalView = ({ type, darkMode }: { type: string, darkMode: boolean }) => {
               {data.icon}
             </div>
             <div>
-              <h1 className="text-5xl font-black italic uppercase tracking-tighter leading-none">{data.title}</h1>
+              <h1 className="text-4xl font-black italic uppercase tracking-tighter leading-none sm:text-[2.65rem]">{data.title}</h1>
               <div className="h-1 w-24 bg-green-500 mt-4 rounded-full" />
             </div>
           </div>
-          <div className={`text-xl leading-relaxed opacity-70 mb-12 max-w-3xl ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
+          <div className={`text-lg leading-relaxed opacity-70 mb-10 max-w-3xl ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
             {data.content}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 opacity-40 text-sm italic font-medium">
@@ -276,7 +276,7 @@ export default function App() {
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.14 }}
-                    className="max-w-2xl text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-white sm:text-5xl md:text-6xl"
+                    className="max-w-2xl text-3xl font-semibold leading-[1.04] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl"
                   >
                     Denipitiya West
                     <span className="mt-1 block bg-gradient-to-r from-blue-300 via-cyan-300 to-emerald-300 bg-clip-text font-bold text-transparent">
