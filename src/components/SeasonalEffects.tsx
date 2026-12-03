@@ -81,7 +81,7 @@ export default function SeasonalEffects() {
             <motion.span
               key={p.id}
               className={`seasonal-particle snow-particle ${p.id % 4 === 0 ? 'snowflake-particle' : ''}`}
-              style={{ left: `${p.left}%`, width: p.size, height: p.size, opacity: p.opacity, fontSize: `${p.size +10}px` }}
+              style={{ left: `${p.left}%`, width: p.size, height: p.size, opacity: p.opacity, fontSize: `${p.size +5}px` }}
               initial={{ y: '-8vh', x: 0 }}
               animate={prefersReducedMotion ? { opacity: 0.45 } : {
                 y: '108vh',
@@ -90,7 +90,7 @@ export default function SeasonalEffects() {
               }}
               transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: 'linear' }}
             >
-              {p.id % 4 === 0 ? '❄' : ''}
+              {p.id % 4 === 0 ? '.' : ''}
             </motion.span>
           ))}
         </>
