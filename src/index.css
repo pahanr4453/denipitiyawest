@@ -4,32 +4,26 @@
 
 @layer base {
   html {
-    -webkit-tap-highlight-color: transparent; /* Mobile වල Click කරද්දී එන නිල් පාට ඉරි අයින් කරයි */
+    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
   }
-  
+
   body {
-    @apply antialiased text-slate-900 bg-white; /* අකුරු වඩාත් පැහැදිලි කරයි */
+    @apply antialiased text-slate-900 bg-white;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
-/* --- Custom Animations --- */
-
 @keyframes glowFade {
-  0%, 100% { 
-    opacity: 0.8; 
-    filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.4)); 
-    transform: scale(1);
-  }
-  50% { 
-    opacity: 1; 
-    filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.8)); 
-    transform: scale(1.02); /* පොඩි Pulse එකක් ඇඩ් කළා */
-  }
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
 }
 
 .animate-glow {
-  animation: glowFade 3s infinite ease-in-out; /* වේගය 3s කළා, එතකොට වඩාත් calm */
+  animation: glowFade 3s ease-in-out infinite;
 }
 
 @keyframes spin-slow {
@@ -38,166 +32,231 @@
 }
 
 .animate-spin-slow {
-  animation: spin-slow 3s linear infinite; /* 2s ට වඩා 3s හොඳයි loading spinner එකකට */
+  animation: spin-slow 12s linear infinite;
 }
 
-/* ==========================================
-   DENIPITIYA WEST SANASA
-   PREMIUM SEASONAL EFFECTS + NAVIGATION
-========================================== */
+.glass-effect {
+  @apply bg-white/70 backdrop-blur-xl border border-white/20;
+}
 
-/* --- PREMIUM NAVIGATION --- */
+/* =========================================
+   PREMIUM NAVIGATION
+========================================= */
 
 .premium-nav {
-  background: rgba(2, 6, 23, 0.78);
+  isolation: isolate;
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.premium-nav-scrolled {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 45px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.65);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
 }
 
-.premium-nav-button {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid transparent;
-  transition: all 0.35s cubic-bezier(.22,1,.36,1);
+.dark .premium-nav-scrolled {
+  background: rgba(2, 6, 23, 0.82);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
-.premium-nav-button:hover {
+.premium-nav-link { isolation: isolate; }
+
+.premium-nav-active { color: #059669; }
+
+.premium-nav-active::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  border: 1px solid rgba(16, 185, 129, 0.13);
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(5, 150, 105, 0.07));
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.06);
+}
+
+.dark .premium-nav-active { color: #6ee7b7; }
+
+.dark .premium-nav-active::before {
+  border-color: rgba(52, 211, 153, 0.17);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.08));
+}
+
+.premium-icon-button,
+.premium-menu-button,
+.premium-mobile-language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(148, 163, 184, 0.1);
+  color: #475569;
+  transition: all 0.25s ease;
+}
+
+.premium-icon-button { width: 42px; height: 42px; border-radius: 13px; }
+
+.premium-icon-button:hover,
+.premium-menu-button:hover,
+.premium-mobile-language:hover {
   transform: translateY(-2px);
-  border-color: rgba(34,197,94,0.3);
-  background: rgba(34,197,94,0.08);
-  box-shadow: 0 8px 25px rgba(34,197,94,0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
 }
 
-.premium-nav-active {
-  color: white !important;
-  background: linear-gradient(135deg,#15803d,#10b981);
-  border-color: rgba(52,211,153,0.4);
-  box-shadow: 0 5px 22px rgba(16,185,129,0.25);
+.dark .premium-icon-button,
+.dark .premium-menu-button,
+.dark .premium-mobile-language {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
 }
 
-/* --- SEASONAL EFFECTS --- */
+.premium-language-button {
+  display: inline-flex;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 13px;
+  padding: 0 15px;
+  background: linear-gradient(135deg, #059669, #047857);
+  color: white;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  transition: all 0.25s ease;
+}
+
+.premium-language-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+  filter: brightness(1.08);
+}
+
+.premium-mobile-language { min-width: 40px; height: 40px; border-radius: 12px; font-size: 10px; font-weight: 900; }
+.premium-menu-button { width: 42px; height: 42px; border-radius: 13px; }
+
+/* =========================================
+   SEASONAL EFFECTS
+========================================= */
 
 .seasonal-overlay {
   position: fixed;
+  z-index: 900;
   inset: 0;
-  pointer-events: none;
   overflow: hidden;
-  z-index: 9997;
+  pointer-events: none;
+  contain: strict;
 }
 
 .seasonal-particle {
   position: absolute;
-  top: -30px;
+  top: 0;
+  display: block;
   pointer-events: none;
   will-change: transform, opacity;
 }
 
-/* CHRISTMAS SNOW */
-
-.christmas-snow {
-  color: white;
-  text-shadow: 0 0 8px rgba(255,255,255,.7);
-  animation: realisticSnow linear infinite;
-}
-
-@keyframes realisticSnow {
-  0% {
-    transform: translate3d(0,-5vh,0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(35px,50vh,0) rotate(180deg);
-  }
-  100% {
-    transform: translate3d(-25px,110vh,0) rotate(360deg);
-  }
-}
-
-/* NEW YEAR GOLDEN PARTICLES */
-
-.newyear-particle {
-  color: #fbbf24;
-  text-shadow: 0 0 12px #f59e0b;
-  animation: goldenFall linear infinite;
-}
-
-@keyframes goldenFall {
-  0% {
-    transform: translateY(-10vh) scale(.5);
-    opacity: 0;
-  }
-  30% { opacity: 1; }
-  100% {
-    transform: translateY(110vh) scale(1.2);
-    opacity: 0;
-  }
-}
-
-/* APRIL FESTIVE FLOWERS */
-
-.april-particle {
-  animation: aprilFall linear infinite;
-}
-
-@keyframes aprilFall {
-  0% {
-    transform: translateY(-10vh) rotate(0deg);
-    opacity: 0;
-  }
-  20% { opacity: 1; }
-  100% {
-    transform: translateY(110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-/* VESAK LANTERN GLOW */
-
-.vesak-glow {
-  animation: lanternGlow 3s ease-in-out infinite;
-}
-
-@keyframes lanternGlow {
-  0%,100% {
-    opacity: .55;
-    filter: drop-shadow(0 0 5px rgba(250,204,21,.3));
-  }
-  50% {
-    opacity: 1;
-    filter: drop-shadow(0 0 22px rgba(250,204,21,.8));
-  }
-}
-
-/* CHRISTMAS BRAND HAT */
-
-.christmas-brand-hat {
+/* December: snowfall */
+.seasonal-winter-glow {
   position: absolute;
-  top: -16px;
-  right: -9px;
-  transform: rotate(18deg);
-  pointer-events: none;
-  z-index: 10;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(147, 197, 253, 0.08), transparent 55%);
 }
 
-/* PERFORMANCE / ACCESSIBILITY */
+.snow-particle {
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.9), 0 0 12px rgba(191, 219, 254, 0.55);
+  filter: blur(0.15px);
+}
+
+.christmas-logo-hat,
+.christmas-brand-hat { display: none; }
+
+html.season-christmas .christmas-logo-hat {
+  position: absolute;
+  top: -8px;
+  right: -5px;
+  z-index: 5;
+  display: block;
+  font-size: 17px;
+  line-height: 1;
+  transform: rotate(18deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+}
+
+html.season-christmas .christmas-brand-hat {
+  position: absolute;
+  top: -17px;
+  left: 47%;
+  display: block;
+  font-size: 15px;
+  line-height: 1;
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+}
+
+/* January: golden New Year particles */
+.seasonal-gold-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 15% 10%, rgba(251, 191, 36, 0.09), transparent 35%),
+              radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.07), transparent 38%);
+}
+
+.gold-particle {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7cc 0%, #fbbf24 45%, #d97706 100%);
+  box-shadow: 0 0 7px rgba(251, 191, 36, 0.9), 0 0 18px rgba(245, 158, 11, 0.5);
+}
+
+/* April: Avurudu flower particles */
+.seasonal-avurudu-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 10%, rgba(251, 146, 60, 0.08), transparent 40%),
+              radial-gradient(ellipse at 85% 50%, rgba(244, 114, 182, 0.07), transparent 40%);
+}
+
+.flower-particle {
+  color: #fda4af;
+  text-shadow: 0 0 8px rgba(251, 146, 60, 0.35), 0 0 15px rgba(244, 114, 182, 0.25);
+}
+
+/* May: Vesak lantern-inspired light particles */
+.seasonal-vesak-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(250, 204, 21, 0.09), transparent 48%),
+              radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.06), transparent 35%);
+}
+
+.vesak-particle {
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 220, 1) 0%, rgba(253, 224, 71, 0.85) 35%, rgba(245, 158, 11, 0.05) 100%);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.75), 0 0 24px rgba(251, 191, 36, 0.4);
+  filter: blur(0.3px);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .seasonal-particle,
-  .christmas-snow,
-  .newyear-particle,
-  .april-particle,
-  .vesak-glow {
+  .premium-nav,
+  .premium-nav-link,
+  .premium-icon-button,
+  .premium-menu-button {
     animation: none !important;
-  }
-
-  .premium-nav-button {
-    transition: none;
+    transition: none !important;
   }
 }
 
-
-/* --- Glassmorphism Helper --- */
-.glass-effect {
-  @apply bg-white/70 backdrop-blur-xl border border-white/20;
+@media (max-width: 640px) {
+  .seasonal-overlay { opacity: 0.8; }
+  html.season-christmas .christmas-brand-hat { top: -14px; font-size: 12px; }
+  html.season-christmas .christmas-logo-hat { top: -6px; right: -4px; font-size: 14px; }
 }
