@@ -2,82 +2,94 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================
+   BASE STYLES
+========================================== */
+
 @layer base {
   html {
-    -webkit-tap-highlight-color: transparent; /* Mobile වල Click කරද්දී එන නිල් පාට ඉරි අයින් කරයි */
+    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
   }
-  
+
   body {
-    @apply antialiased text-slate-900 bg-white; /* අකුරු වඩාත් පැහැදිලි කරයි */
+    @apply antialiased text-slate-900 bg-white;
   }
 }
 
-/* --- Custom Animations --- */
+/* ==========================================
+   CUSTOM ANIMATIONS
+========================================== */
 
 @keyframes glowFade {
-  0%, 100% { 
-    opacity: 0.8; 
-    filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.4)); 
+  0%, 100% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.4));
     transform: scale(1);
   }
-  50% { 
-    opacity: 1; 
-    filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.8)); 
-    transform: scale(1.02); /* පොඩි Pulse එකක් ඇඩ් කළා */
+
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.8));
+    transform: scale(1.02);
   }
 }
 
 .animate-glow {
-  animation: glowFade 3s infinite ease-in-out; /* වේගය 3s කළා, එතකොට වඩාත් calm */
+  animation: glowFade 3s infinite ease-in-out;
 }
 
 @keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .animate-spin-slow {
-  animation: spin-slow 3s linear infinite; /* 2s ට වඩා 3s හොඳයි loading spinner එකකට */
+  animation: spin-slow 3s linear infinite;
 }
 
 /* ==========================================
    DENIPITIYA WEST SANASA
-   PREMIUM SEASONAL EFFECTS + NAVIGATION
+   PREMIUM NAVIGATION
 ========================================== */
-
-/* --- PREMIUM NAVIGATION --- */
 
 .premium-nav {
   background: rgba(2, 6, 23, 0.78);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
 }
 
 .premium-nav-button {
   position: relative;
   overflow: hidden;
   border: 1px solid transparent;
-  transition: all 0.35s cubic-bezier(.22,1,.36,1);
+  transition: all 0.35s cubic-bezier(.22, 1, .36, 1);
 }
 
 .premium-nav-button:hover {
   transform: translateY(-2px);
-  border-color: rgba(34,197,94,0.3);
-  background: rgba(34,197,94,0.08);
-  box-shadow: 0 8px 25px rgba(34,197,94,0.12);
+  border-color: rgba(34, 197, 94, 0.3);
+  background: rgba(34, 197, 94, 0.08);
+  box-shadow: 0 8px 25px rgba(34, 197, 94, 0.12);
 }
 
 .premium-nav-active {
   color: white !important;
-  background: linear-gradient(135deg,#15803d,#10b981);
-  border-color: rgba(52,211,153,0.4);
-  box-shadow: 0 5px 22px rgba(16,185,129,0.25);
+  background: linear-gradient(135deg, #15803d, #10b981);
+  border-color: rgba(52, 211, 153, 0.4);
+  box-shadow: 0 5px 22px rgba(16, 185, 129, 0.25);
 }
 
-/* --- SEASONAL EFFECTS --- */
+/* ==========================================
+   SEASONAL EFFECTS
+========================================== */
 
 .seasonal-overlay {
   position: fixed;
@@ -85,6 +97,7 @@
   pointer-events: none;
   overflow: hidden;
   z-index: 9997;
+  isolation: isolate;
 }
 
 .seasonal-particle {
@@ -92,49 +105,64 @@
   top: -30px;
   pointer-events: none;
   will-change: transform, opacity;
+  user-select: none;
 }
 
-/* CHRISTMAS SNOW */
+/* ==========================================
+   DECEMBER - CHRISTMAS SNOW
+========================================== */
 
 .christmas-snow {
-  color: white;
-  text-shadow: 0 0 8px rgba(255,255,255,.7);
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
   animation: realisticSnow linear infinite;
 }
 
 @keyframes realisticSnow {
   0% {
-    transform: translate3d(0,-5vh,0) rotate(0deg);
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
   }
+
   50% {
-    transform: translate3d(35px,50vh,0) rotate(180deg);
+    transform: translate3d(35px, 50vh, 0) rotate(180deg);
   }
+
   100% {
-    transform: translate3d(-25px,110vh,0) rotate(360deg);
+    transform: translate3d(-25px, 110vh, 0) rotate(360deg);
   }
 }
 
-/* NEW YEAR GOLDEN PARTICLES */
+/* ==========================================
+   JANUARY 1 - NEW YEAR GOLDEN PARTICLES
+========================================== */
 
 .newyear-particle {
   color: #fbbf24;
-  text-shadow: 0 0 12px #f59e0b;
+  text-shadow:
+    0 0 5px #fbbf24,
+    0 0 12px #f59e0b;
   animation: goldenFall linear infinite;
 }
 
 @keyframes goldenFall {
   0% {
-    transform: translateY(-10vh) scale(.5);
+    transform: translateY(-10vh) scale(0.5);
     opacity: 0;
   }
-  30% { opacity: 1; }
+
+  30% {
+    opacity: 1;
+  }
+
   100% {
     transform: translateY(110vh) scale(1.2);
     opacity: 0;
   }
 }
 
-/* APRIL FESTIVE FLOWERS */
+/* ==========================================
+   APRIL - SINHALA & TAMIL NEW YEAR
+========================================== */
 
 .april-particle {
   animation: aprilFall linear infinite;
@@ -145,31 +173,44 @@
     transform: translateY(-10vh) rotate(0deg);
     opacity: 0;
   }
-  20% { opacity: 1; }
+
+  20% {
+    opacity: 1;
+  }
+
   100% {
     transform: translateY(110vh) rotate(360deg);
     opacity: 0;
   }
 }
 
-/* VESAK LANTERN GLOW */
+/* ==========================================
+   MAY - VESAK LANTERN GLOW
+========================================== */
 
 .vesak-glow {
+  color: #fde68a;
+  text-shadow:
+    0 0 8px rgba(250, 204, 21, 0.7),
+    0 0 18px rgba(250, 204, 21, 0.5);
   animation: lanternGlow 3s ease-in-out infinite;
 }
 
 @keyframes lanternGlow {
-  0%,100% {
-    opacity: .55;
-    filter: drop-shadow(0 0 5px rgba(250,204,21,.3));
+  0%, 100% {
+    opacity: 0.55;
+    filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.3));
   }
+
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 22px rgba(250,204,21,.8));
+    filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.8));
   }
 }
 
-/* CHRISTMAS BRAND HAT */
+/* ==========================================
+   CHRISTMAS BRAND HAT
+========================================== */
 
 .christmas-brand-hat {
   position: absolute;
@@ -180,24 +221,25 @@
   z-index: 10;
 }
 
-/* PERFORMANCE / ACCESSIBILITY */
+/* ==========================================
+   GLASSMORPHISM
+========================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .seasonal-particle,
-  .christmas-snow,
-  .newyear-particle,
-  .april-particle,
-  .vesak-glow {
-    animation: none !important;
-  }
-
-  .premium-nav-button {
-    transition: none;
-  }
-}
-
-
-/* --- Glassmorphism Helper --- */
 .glass-effect {
   @apply bg-white/70 backdrop-blur-xl border border-white/20;
+}
+
+/* ==========================================
+   PERFORMANCE & ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
