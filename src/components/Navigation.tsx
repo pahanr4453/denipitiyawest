@@ -1,4 +1,3 @@
-
 import { Menu, X, Sparkles, Languages, Moon, Sun } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -59,7 +58,6 @@ export default function Navigation({
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
@@ -79,7 +77,6 @@ export default function Navigation({
 
   const handleSecretClick = () => {
     clickCount.current += 1;
-
     if (secretTimer.current) clearTimeout(secretTimer.current);
 
     if (clickCount.current >= 5) {
@@ -98,23 +95,12 @@ export default function Navigation({
     setLang(languages[(currentIndex + 1) % languages.length]);
   };
 
-  const toggleTheme = () => setDarkMode(!darkMode);
-
   return (
     <nav className="fixed top-0 left-0 right-0 z-[1000] px-3 sm:px-5">
-      <div
-        className={`mx-auto max-w-7xl transition-all duration-500 ${
-          scrolled ? 'pt-3' : 'pt-5 sm:pt-7'
-        }`}
-      >
-        <div
-          className={`premium-nav relative flex h-[72px] items-center justify-between rounded-2xl px-4 sm:h-20 sm:rounded-[1.8rem] sm:px-7 ${
-            scrolled
-              ? 'premium-nav-scrolled'
-              : 'border border-transparent bg-white/30 dark:bg-slate-950/20'
-          }`}
-        >
-          {/* Brand and logo */}
+      <div className={`mx-auto max-w-7xl transition-all duration-500 ${scrolled ? 'pt-3' : 'pt-5 sm:pt-7'}`}>
+        <div className={`premium-nav relative flex h-[72px] items-center justify-between rounded-2xl px-4 sm:h-20 sm:rounded-[1.8rem] sm:px-7 ${
+          scrolled ? 'premium-nav-scrolled' : 'border border-transparent bg-white/30 dark:bg-slate-950/20'
+        }`}>
           <button
             type="button"
             onClick={handleSecretClick}
@@ -122,48 +108,24 @@ export default function Navigation({
             className="group relative flex min-w-0 items-center gap-2.5 text-left outline-none"
           >
             <span className="relative flex h-10 w-10 shrink-0 items-center justify-center sm:h-12 sm:w-12">
-              <img
-                src="/sf.png"
-                alt="Denipitiya West Sanasa logo"
-                className="h-full w-full object-contain"
-              />
-              <span className="christmas-logo-hat" aria-hidden="true">
-                🎅
-              </span>
+              <img src="/sf.png" alt="Denipitiya West Sanasa logo" className="h-full w-full object-contain" />
+              <span className="christmas-logo-hat" aria-hidden="true">🎅</span>
             </span>
-
             <span className="relative min-w-0">
-              <span
-                className={`relative block whitespace-nowrap text-[13px] font-black uppercase leading-tight tracking-[-0.04em] sm:text-base ${
-                  scrolled
-                    ? 'text-slate-900 dark:text-white'
-                    : 'text-slate-900 dark:text-white'
-                }`}
-              >
-                <span className="christmas-brand-hat" aria-hidden="true">
-                  🎅
-                </span>
+              <span className="relative block whitespace-nowrap text-[13px] font-black uppercase leading-tight tracking-[-0.04em] text-slate-900 dark:text-white sm:text-base">
+                <span className="christmas-brand-hat" aria-hidden="true">🎅</span>
                 DENIPITIYA{' '}
-                <span className="bg-gradient-to-r from-emerald-500 to-green-700 bg-clip-text text-transparent">
-                  WEST
-                </span>
+                <span className="bg-gradient-to-r from-emerald-500 to-green-700 bg-clip-text text-transparent">WEST</span>
               </span>
-
-              <span className="mt-1 block text-[8px] font-bold uppercase tracking-[0.24em] text-slate-500 sm:text-[9px] sm:tracking-[0.35em] dark:text-slate-400">
-                {lang === 'si'
-                  ? 'සණස සමිතිය'
-                  : lang === 'ta'
-                    ? 'சனச சங்கம்'
-                    : 'SANASA SOCIETY'}
+              <span className="mt-1 block text-[8px] font-bold uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400 sm:text-[9px] sm:tracking-[0.35em]">
+                {lang === 'si' ? 'සණස සමිතිය' : lang === 'ta' ? 'சனச சங்கம்' : 'SANASA SOCIETY'}
               </span>
             </span>
           </button>
 
-          {/* Desktop navigation */}
           <div className="hidden items-center gap-1 xl:flex">
             {menuItems.map((item) => {
               const active = currentPage === item.id;
-
               return (
                 <button
                   key={item.id}
@@ -171,20 +133,14 @@ export default function Navigation({
                   onClick={() => handleNavigation(item.id)}
                   aria-current={active ? 'page' : undefined}
                   className={`premium-nav-link relative rounded-xl px-3 py-3 text-[10px] font-extrabold uppercase tracking-[0.12em] transition-all duration-300 2xl:px-4 ${
-                    active
-                      ? 'premium-nav-active'
-                      : 'text-slate-600 hover:bg-emerald-500/10 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400'
+                    active ? 'premium-nav-active' : 'text-slate-600 hover:bg-emerald-500/10 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="activeNav"
                       className="absolute inset-0 -z-0 rounded-xl"
-                      transition={{
-                        type: 'spring',
-                        stiffness: 380,
-                        damping: 32,
-                      }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
@@ -193,66 +149,33 @@ export default function Navigation({
             })}
           </div>
 
-          {/* Desktop controls */}
-          <div className="hidden items-center gap-2 border-l border-slate-300/60 pl-4 dark:border-white/10 xl:flex">
+          <div className="hidden items-center gap-2 border-l border-slate-300/60 pl-4 dark:border-slate-800 xl:flex">
             <button
               type="button"
-              onClick={toggleTheme}
+              onClick={() => setDarkMode(!darkMode)}
               aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               className="premium-icon-button"
             >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={darkMode ? 'sun' : 'moon'}
-                  initial={{ opacity: 0, rotate: -35, scale: 0.7 }}
-                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                  exit={{ opacity: 0, rotate: 35, scale: 0.7 }}
-                  transition={{ duration: 0.18 }}
-                >
-                  {darkMode ? (
-                    <Sun size={18} className="text-amber-400" />
-                  ) : (
-                    <Moon size={18} />
-                  )}
-                </motion.span>
-              </AnimatePresence>
+              {darkMode ? <Sun size={18} className="text-amber-400" /> : <Moon size={18} />}
             </button>
-
-            <button
-              type="button"
-              onClick={cycleLanguage}
-              aria-label="Change language"
-              className="premium-language-button"
-            >
+            <button type="button" onClick={cycleLanguage} aria-label="Change language" className="premium-language-button">
               <Languages size={15} />
               <span>{lang.toUpperCase()}</span>
             </button>
           </div>
 
-          {/* Mobile and tablet controls */}
           <div className="flex items-center gap-2 xl:hidden">
             <button
               type="button"
-              onClick={toggleTheme}
+              onClick={() => setDarkMode(!darkMode)}
               aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               className="premium-icon-button"
             >
-              {darkMode ? (
-                <Sun size={18} className="text-amber-400" />
-              ) : (
-                <Moon size={18} />
-              )}
+              {darkMode ? <Sun size={18} className="text-amber-400" /> : <Moon size={18} />}
             </button>
-
-            <button
-              type="button"
-              onClick={cycleLanguage}
-              aria-label="Change language"
-              className="premium-mobile-language"
-            >
+            <button type="button" onClick={cycleLanguage} aria-label="Change language" className="premium-mobile-language">
               {lang.toUpperCase()}
             </button>
-
             <button
               type="button"
               onClick={() => setIsMenuOpen((open) => !open)}
@@ -276,7 +199,6 @@ export default function Navigation({
         </div>
       </div>
 
-      {/* Mobile drawer */}
       <AnimatePresence>
         {isMenuOpen && (
           <>
@@ -289,7 +211,6 @@ export default function Navigation({
               onClick={() => setIsMenuOpen(false)}
               className="fixed inset-0 -z-10 bg-slate-950/20 backdrop-blur-[2px] xl:hidden"
             />
-
             <motion.div
               initial={{ opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -299,12 +220,8 @@ export default function Navigation({
             >
               <div className="mb-3 flex items-center justify-between px-3 py-2">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">
-                    Navigation
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Denipitiya West Sanasa
-                  </p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-600">Navigation</p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Denipitiya West Sanasa</p>
                 </div>
                 <Sparkles size={17} className="text-emerald-500" />
               </div>
@@ -312,7 +229,6 @@ export default function Navigation({
               <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                 {menuItems.map((item) => {
                   const active = currentPage === item.id;
-
                   return (
                     <button
                       key={item.id}
@@ -332,9 +248,7 @@ export default function Navigation({
               </div>
 
               <div className="mt-3 flex items-center justify-between border-t border-slate-200/70 px-2 pt-3 dark:border-white/10">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                  Language
-                </span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Language</span>
                 <div className="flex gap-2">
                   {languages.map((language) => (
                     <button
