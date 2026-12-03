@@ -27,19 +27,17 @@ function getSeason(): Season {
 }
 
 function createParticles(season: Season): Particle[] {
-  if (season === "none") return [];
-
   const settings = {
     winter: {
-      count: 180,
+      count: 100,
       symbols: ["❄", "❅", "❆"],
       minSize: 10,
-      maxSize: 22,
+      maxSize: 20,
       minDuration: 7,
-      maxDuration: 17,
+      maxDuration: 15,
     },
     "new-year": {
-      count: 65,
+      count: 50,
       symbols: ["✦", "✧", "✨", "★"],
       minSize: 10,
       maxSize: 20,
@@ -47,7 +45,7 @@ function createParticles(season: Season): Particle[] {
       maxDuration: 11,
     },
     avurudu: {
-      count: 45,
+      count: 40,
       symbols: ["🌸", "🌼", "✿", "❀"],
       minSize: 15,
       maxSize: 25,
@@ -55,17 +53,25 @@ function createParticles(season: Season): Particle[] {
       maxDuration: 14,
     },
     vesak: {
-      count: 55,
+      count: 45,
       symbols: ["✦", "✧", "●", "✨"],
       minSize: 12,
-      maxSize: 23,
+      maxSize: 22,
       minDuration: 5,
       maxDuration: 12,
     },
+    none: {
+      count: 0,
+      symbols: [],
+      minSize: 0,
+      maxSize: 0,
+      minDuration: 0,
+      maxDuration: 0,
+    },
   }[season];
 
-  return Array.from({ length: settings.count }, (_, index) => ({
-    id: index,
+  return Array.from({ length: settings.count }, (_, id) => ({
+    id,
     symbol:
       settings.symbols[
         Math.floor(Math.random() * settings.symbols.length)
@@ -77,7 +83,7 @@ function createParticles(season: Season): Particle[] {
     duration:
       settings.minDuration +
       Math.random() * (settings.maxDuration - settings.minDuration),
-    delay: Math.random() * -20,
+    delay: Math.random() * -15,
     opacity: 0.45 + Math.random() * 0.55,
   }));
 }
@@ -91,7 +97,7 @@ export default function SeasonalEffects() {
     [season]
   );
 
-  // Check date changes
+  // Check the date every minute
   useEffect(() => {
     const interval = window.setInterval(() => {
       setSeason(getSeason());
@@ -100,18 +106,15 @@ export default function SeasonalEffects() {
     return () => window.clearInterval(interval);
   }, []);
 
-  // New Year effect disappears after 90 seconds
+  // January 1 effect: hide after 90 seconds
   useEffect(() => {
-    if (season !== "new-year") {
-      setNewYearExpired(false);
-      return;
-    }
+    if (season !== "new-year") return;
 
     setNewYearExpired(false);
 
     const timeout = window.setTimeout(() => {
       setNewYearExpired(true);
-    }, 90 * 1000);
+    }, 90000);
 
     return () => window.clearTimeout(timeout);
   }, [season]);
@@ -120,20 +123,20 @@ export default function SeasonalEffects() {
 
   if (season === "new-year" && newYearExpired) return null;
 
-  const particleClass = {
+  const particleClass: Record<Season, string> = {
     winter: "christmas-snow",
     "new-year": "newyear-particle",
     avurudu: "april-particle",
     vesak: "vesak-glow",
     none: "",
-  }[season];
+  };
 
   return (
     <div className="seasonal-overlay" aria-hidden="true">
       {particles.map((particle) => (
         <span
           key={particle.id}
-          className={`seasonal-particle ${particleClass}`}
+          className={`seasonal-particle ${particleClass[season]}`}
           style={{
             left: `${particle.left}%`,
             fontSize: `${particle.size}px`,
