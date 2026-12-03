@@ -1,47 +1,191 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* =====================================
+   BASE STYLES
+===================================== */
+
 @layer base {
   html {
-    -webkit-tap-highlight-color: transparent; /* Mobile වල Click කරද්දී එන නිල් පාට ඉරි අයින් කරයි */
+    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
   }
-  
+
   body {
-    @apply antialiased text-slate-900 bg-white; /* අකුරු වඩාත් පැහැදිලි කරයි */
+    @apply antialiased text-slate-900 bg-white;
   }
 }
 
-/* --- Custom Animations --- */
+/* =====================================
+   CUSTOM ANIMATIONS
+===================================== */
 
 @keyframes glowFade {
-  0%, 100% { 
-    opacity: 0.8; 
-    filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.4)); 
+  0%, 100% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.4));
     transform: scale(1);
   }
-  50% { 
-    opacity: 1; 
-    filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.8)); 
-    transform: scale(1.02); /* පොඩි Pulse එකක් ඇඩ් කළා */
+
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.8));
+    transform: scale(1.02);
   }
 }
 
 .animate-glow {
-  animation: glowFade 3s infinite ease-in-out; /* වේගය 3s කළා, එතකොට වඩාත් calm */
+  animation: glowFade 3s infinite ease-in-out;
 }
 
 @keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .animate-spin-slow {
-  animation: spin-slow 3s linear infinite; /* 2s ට වඩා 3s හොඳයි loading spinner එකකට */
+  animation: spin-slow 3s linear infinite;
 }
 
-/* --- Glassmorphism Helper --- */
+/* =====================================
+   GLASSMORPHISM
+===================================== */
+
 .glass-effect {
   @apply bg-white/70 backdrop-blur-xl border border-white/20;
+}
+
+/* =====================================
+   PREMIUM NAVIGATION BUTTONS
+===================================== */
+
+/* Theme Button */
+
+.nav-action-btn {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  color: #facc15;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  cursor: pointer;
+}
+
+.nav-action-btn:hover {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.5);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.15);
+}
+
+/* Language Button */
+
+.nav-language-btn {
+  min-width: 72px;
+  height: 46px;
+
+  padding: 0 15px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border-radius: 15px;
+
+  background: linear-gradient(135deg, #059669, #047857);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+
+  color: white;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 18px rgba(5, 150, 105, 0.2);
+}
+
+.nav-language-btn:hover {
+  background: linear-gradient(135deg, #10b981, #059669);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 9px 25px rgba(16, 185, 129, 0.3);
+}
+
+/* Button Click Animation */
+
+.nav-action-btn:active,
+.nav-language-btn:active {
+  transform: scale(0.95);
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 640px) {
+  .nav-action-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+  }
+
+  .nav-language-btn {
+    min-width: 65px;
+    height: 42px;
+    padding: 0 11px;
+    border-radius: 13px;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION SUPPORT
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-glow,
+  .animate-spin-slow {
+    animation: none;
+  }
+
+  .nav-action-btn,
+  .nav-language-btn {
+    transition: none;
+  }
 }
