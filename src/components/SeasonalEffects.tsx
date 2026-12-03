@@ -29,15 +29,15 @@ function getSeason(): Season {
 function createParticles(season: Season): Particle[] {
   const settings = {
     winter: {
-      count: 100,
+      count: 120,
       symbols: ["❄", "❅", "❆"],
       minSize: 10,
-      maxSize: 20,
+      maxSize: 22,
       minDuration: 7,
       maxDuration: 15,
     },
     "new-year": {
-      count: 50,
+      count: 60,
       symbols: ["✦", "✧", "✨", "★"],
       minSize: 10,
       maxSize: 20,
@@ -45,7 +45,7 @@ function createParticles(season: Season): Particle[] {
       maxDuration: 11,
     },
     avurudu: {
-      count: 40,
+      count: 45,
       symbols: ["🌸", "🌼", "✿", "❀"],
       minSize: 15,
       maxSize: 25,
@@ -53,10 +53,10 @@ function createParticles(season: Season): Particle[] {
       maxDuration: 14,
     },
     vesak: {
-      count: 45,
+      count: 55,
       symbols: ["✦", "✧", "●", "✨"],
       minSize: 12,
-      maxSize: 22,
+      maxSize: 23,
       minDuration: 5,
       maxDuration: 12,
     },
@@ -89,39 +89,28 @@ function createParticles(season: Season): Particle[] {
 }
 
 export default function SeasonalEffects() {
-  const [season, setSeason] = useState<Season>(() => getSeason());
-  const [newYearExpired, setNewYearExpired] = useState(false);
+  const [season] = useState<Season>(() => getSeason());
+  const [visible, setVisible] = useState(true);
 
   const particles = useMemo(
     () => createParticles(season),
     [season]
   );
 
-  // Check the date every minute
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setSeason(getSeason());
-    }, 60000);
+    if (season === "none") return;
 
-    return () => window.clearInterval(interval);
-  }, []);
-
-  // January 1 effect: hide after 90 seconds
-  useEffect(() => {
-    if (season !== "new-year") return;
-
-    setNewYearExpired(false);
-
+    // ALL seasonal effects disappear after 90 seconds
     const timeout = window.setTimeout(() => {
-      setNewYearExpired(true);
-    }, 90000);
+      setVisible(false);
+    }, 90 * 1000);
 
     return () => window.clearTimeout(timeout);
   }, [season]);
 
-  if (season === "none") return null;
-
-  if (season === "new-year" && newYearExpired) return null;
+  if (!visible || season === "none") {
+    return null;
+  }
 
   const particleClass: Record<Season, string> = {
     winter: "christmas-snow",
