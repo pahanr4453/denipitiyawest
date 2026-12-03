@@ -42,17 +42,16 @@ export default function SeasonalEffects() {
   const [season, setSeason] = useState<Season>(getSeason);
   const [newYearExpired, setNewYearExpired] = useState(false);
 
+  // Automatically check the date
   useEffect(() => {
-    const checkSeason = () => {
+    const interval = window.setInterval(() => {
       setSeason(getSeason());
-    };
-
-    const interval = window.setInterval(checkSeason, 1000);
+    }, 1000);
 
     return () => window.clearInterval(interval);
   }, []);
 
-  // January 1 New Year effect automatically disappears after 90 seconds
+  // January 1 effect: automatically disappear after 90 seconds
   useEffect(() => {
     if (season !== "new-year") return;
 
@@ -65,9 +64,12 @@ export default function SeasonalEffects() {
     return () => window.clearTimeout(timeout);
   }, [season]);
 
+  // Update seasonal CSS attribute
   useEffect(() => {
-    document.documentElement.dataset.season =
+    const activeSeason =
       season === "new-year" && newYearExpired ? "none" : season;
+
+    document.documentElement.dataset.season = activeSeason;
 
     return () => {
       delete document.documentElement.dataset.season;
