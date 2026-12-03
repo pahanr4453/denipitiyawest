@@ -33,9 +33,9 @@ function makeParticles(count: number, seed: number): Particle[] {
       left: pseudoRandom(0) * 100,
       delay: pseudoRandom(17) * 9,
       duration: 7 + pseudoRandom(43) * 12,
-      size: 3 + pseudoRandom(0) * 5,
+      size: 2.5 + pseudoRandom(0) * 5.5,
       drift: -45 + pseudoRandom(17) * 90,
-      opacity: 0.35 + pseudoRandom(43) * 0.55,
+      opacity: 0.42 + pseudoRandom(43) * 0.5,
     };
   });
 }
@@ -58,7 +58,7 @@ export default function SeasonalEffects() {
     return () => document.documentElement.classList.remove('season-christmas');
   }, [season]);
 
-  const snow = useMemo(() => makeParticles(65, 12), []);
+  const snow = useMemo(() => makeParticles(125, 12), []);
   const gold = useMemo(() => makeParticles(32, 23), []);
   const flowers = useMemo(() => makeParticles(28, 34), []);
   const lanterns = useMemo(() => makeParticles(20, 45), []);
@@ -80,8 +80,8 @@ export default function SeasonalEffects() {
           {particles.map((p) => (
             <motion.span
               key={p.id}
-              className="seasonal-particle snow-particle"
-              style={{ left: `${p.left}%`, width: p.size, height: p.size, opacity: p.opacity }}
+              className={`seasonal-particle snow-particle ${p.id % 4 === 0 ? 'snowflake-particle' : ''}`}
+              style={{ left: `${p.left}%`, width: p.size, height: p.size, opacity: p.opacity, fontSize: `${p.size + 7}px` }}
               initial={{ y: '-8vh', x: 0 }}
               animate={prefersReducedMotion ? { opacity: 0.45 } : {
                 y: '108vh',
@@ -89,7 +89,9 @@ export default function SeasonalEffects() {
                 rotate: [0, 180, 360],
               }}
               transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: 'linear' }}
-            />
+            >
+              {p.id % 4 === 0 ? '❄' : ''}
+            </motion.span>
           ))}
         </>
       )}
