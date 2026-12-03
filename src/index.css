@@ -309,6 +309,6 @@ html.season-christmas .christmas-brand-hat {
 
 
 /* Refined page typography: retain hierarchy while avoiding oversized headings. */
-@media (min-width: 640px) {
+@media (min-width: 600px) {
   main h1, section h1 { letter-spacing: -0.035em; }
 }
