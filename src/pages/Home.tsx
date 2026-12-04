@@ -940,7 +940,7 @@ export default function Home({
             </div>
 
 
-            <h1 className="text-5xl lg:text-7xl font-black tracking-tighter leading-[1.1] mb-8 text-slate-900 dark:text-white uppercase italic">
+           <div className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-6 text-slate-900 dark:text-white uppercase italic"></div>
 
               {t.heroTitle}
 
