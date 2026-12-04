@@ -53,7 +53,7 @@ const calculateLastSaturday = (
   const dayOfWeek =
     lastDayOfMonth.getDay();
 
-  // Saturday = 6
+  // Saturday = 6; step back to the most recent Saturday on or before lastDayOfMonth
   const diffToSaturday =
     (dayOfWeek + 1) % 7;
 
@@ -536,8 +536,6 @@ export default function Home({
 
           setNotice(data);
 
-          // Show each notice only once on this browser.
-          // A newly-created notice gets a new key and will appear once.
           const noticeKey =
             String(
               data.id ||
@@ -636,7 +634,6 @@ export default function Home({
   const currentYear =
     today.getFullYear();
 
-  // LAST SATURDAY
   const meetingDate =
     useMemo(
       () =>
@@ -764,12 +761,8 @@ export default function Home({
               className="relative w-full max-w-xl overflow-hidden rounded-[2rem] bg-white dark:bg-slate-900 shadow-[0_30px_90px_rgba(0,0,0,0.35)] border border-white/70 dark:border-slate-700"
             >
 
-              {/* TOP ACCENT */}
-
               <div className="h-1.5 w-full bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500" />
 
-
-              {/* CLOSE */}
 
               <button
                 onClick={
@@ -785,8 +778,6 @@ export default function Home({
 
               </button>
 
-
-              {/* IMAGE */}
 
               {notice.image_url && (
 
@@ -808,8 +799,6 @@ export default function Home({
 
               )}
 
-
-              {/* CONTENT */}
 
               <div className="p-6 sm:p-8">
 
@@ -940,7 +929,7 @@ export default function Home({
             </div>
 
 
-           <div className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-6 text-slate-900 dark:text-white uppercase italic"></div>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-6 text-slate-900 dark:text-white uppercase italic">
 
               {t.heroTitle}
 
@@ -1419,82 +1408,155 @@ export default function Home({
                     )
                   )}
 
+                  {blanks.map((_, idx) => (
+                    <div
+                      key={`blank-${idx}`}
+                      className="h-8"
+                    />
+                  ))}
 
-                  {blanks.map(
-                    (_, i) => (
+                  {days.map((day) => {
+                    const isMeetingDay =
+                      day === meetingDate;
+                    const isToday =
+                      day === today.getDate();
 
+                    return (
                       <div
-                        key={`b-${i}`}
-                        className="aspect-square"
-                      />
-
-                    )
-                  )}
-
-
-                  {days.map(
-                    d => (
-
-                      <div
-                        key={d}
-                        className={`aspect-square flex items-center justify-center text-xs font-black rounded-xl transition-all ${
-                          d === meetingDate
-                            ? 'bg-red-600 text-white animate-pulse shadow-lg shadow-red-600/40'
-                            : 'text-slate-400'
-                        } ${
-                          d === today.getDate()
-                            ? 'border-2 border-green-500 text-green-500'
-                            : ''
+                        key={day}
+                        title={
+                          isMeetingDay
+                            ? t.meetingTitle
+                            : undefined
+                        }
+                        className={`h-8 rounded-xl flex items-center justify-center text-xs font-black transition-all ${
+                          isMeetingDay
+                            ? 'bg-green-600 text-white shadow-lg shadow-green-600/40 ring-2 ring-green-300/60'
+                            : isToday
+                            ? 'bg-slate-800 text-green-400 border border-green-500/40'
+                            : 'text-slate-300 hover:bg-slate-800/70'
                         }`}
                       >
-
-                        {d}
-
+                        {day}
                       </div>
-
-                    )
-                  )}
+                    );
+                  })}
 
                 </div>
 
               </div>
 
 
-              {/* MEETING */}
+              <div className="mt-8 pt-6 border-t border-slate-800 flex items-center justify-between gap-3">
 
-              <div className="mt-8 bg-amber-500 p-6 rounded-[2rem] border-l-4 border-white shadow-xl group">
+                <div>
 
-                <p className="text-xs font-black text-white uppercase tracking-wider mb-1 opacity-90">
+                  <p className="text-xs font-black uppercase tracking-wider text-green-400">
 
-                  {
-                    t.meetingTitle
-                  }
+                    {t.meetingTitle}
 
-                </p>
+                  </p>
 
-                <span className="text-2xl font-black italic uppercase tracking-tighter">
+                  <p className="text-xs text-slate-400 font-medium mt-0.5">
 
-                  {
-                    currentMonthName
-                  }{' '}
+                    {t.meetingSub} ({meetingDate})
 
-                  {
-                    meetingDate
-                  }
+                  </p>
+
+                </div>
+
+                <span className="px-3 py-1.5 rounded-xl bg-green-600/20 text-green-400 text-xs font-black">
+
+                  {meetingDate}
 
                 </span>
-
-                <p className="text-[9px] font-bold opacity-80 mt-1 uppercase tracking-widest">
-
-                  {
-                    t.meetingSub
-                  }
-
-                </p>
 
               </div>
 
             </motion.div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* ======================================
+          STATS & FEATURES
+          ====================================== */}
+
+      <section className="py-20 bg-white dark:bg-slate-950">
+
+        <div className="max-w-7xl mx-auto px-6 space-y-20">
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+            {t.stats.map(
+              (
+                item: { val: string; lab: string },
+                idx: number
+              ) => (
+
+                <div
+                  key={idx}
+                  className="p-8 rounded-[2rem] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center"
+                >
+
+                  <div className="text-4xl font-black text-green-600 dark:text-green-400 mb-2">
+
+                    {item.val}
+
+                  </div>
+
+                  <div className="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+
+                    {item.lab}
+
+                  </div>
+
+                </div>
+
+              )
+            )}
+
+          </div>
+
+
+          <div className="grid md:grid-cols-3 gap-8">
+
+            {t.features.map(
+              (
+                feat: { title: string; desc: string },
+                idx: number
+              ) => (
+
+                <div
+                  key={idx}
+                  className="p-8 rounded-[2rem] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg"
+                >
+
+                  <CheckCircle2
+                    className="text-green-600 mb-4"
+                    size={24}
+                  />
+
+                  <h4 className="text-xl font-black text-slate-900 dark:text-white mb-2">
+
+                    {feat.title}
+
+                  </h4>
+
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+
+                    {feat.desc}
+
+                  </p>
+
+                </div>
+
+              )
+            )}
 
           </div>
 
@@ -1509,273 +1571,84 @@ export default function Home({
 
       <section
         ref={welfareRef}
-        className="py-32 bg-white dark:bg-slate-950 transition-colors"
+        className="py-24 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800"
       >
 
         <div className="max-w-7xl mx-auto px-6">
 
-          <div className="text-center mb-20">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
 
-            <h2 className="text-5xl lg:text-7xl font-black text-slate-900 dark:text-white mb-6 uppercase italic tracking-tighter">
+            <div>
 
-              {
-                t.welfareTitle
-              }
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white uppercase italic tracking-tight">
 
-            </h2>
-
-            <p className="text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-medium leading-relaxed">
-
-              {
-                t.welfareSub
-              }
-
-            </p>
-
-          </div>
-
-
-          <div className="grid md:grid-cols-3 gap-8">
-
-            {
-              t.welfareList.map(
-                (
-                  b: any,
-                  i: number
-                ) => (
-
-                  <motion.div
-                    key={i}
-                    initial={{
-                      opacity: 0,
-                      y: 30
-                    }}
-                    whileInView={{
-                      opacity: 1,
-                      y: 0
-                    }}
-                    transition={{
-                      delay:
-                        i * 0.1
-                    }}
-                    whileHover={{
-                      y: -10
-                    }}
-                    className="p-10 rounded-[3rem] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/5 shadow-xl flex flex-col items-center text-center group hover:bg-white dark:hover:bg-slate-800 transition-all duration-300"
-                  >
-
-                    <div className="w-24 h-24 rounded-[2rem] bg-green-100 dark:bg-green-900/30 text-green-600 flex items-center justify-center mb-8 shadow-inner group-hover:scale-110 transition-transform">
-
-                      {
-                        React.cloneElement(
-                          b.icon,
-                          {
-                            size: 40
-                          }
-                        )
-                      }
-
-                    </div>
-
-
-                    <h3 className="text-2xl font-black mb-4 text-slate-900 dark:text-white uppercase italic tracking-tight">
-
-                      {
-                        b.title
-                      }
-
-                    </h3>
-
-
-                    <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-10 font-medium">
-
-                      {
-                        b.desc
-                      }
-
-                    </p>
-
-
-                    <button
-                      onClick={() =>
-                        onNavigate(
-                          'contact'
-                        )
-                      }
-                      className="mt-auto w-full py-4 rounded-2xl bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-200 text-xs font-black uppercase tracking-[0.2em] border border-slate-200 dark:border-slate-700 flex items-center justify-center gap-3 hover:bg-green-600 hover:text-white dark:hover:bg-green-600 hover:border-green-600 transition-all shadow-sm"
-                    >
-
-                      <PhoneCall
-                        size={16}
-                      />
-
-                      {
-                        t.inquireBtn
-                      }
-
-                    </button>
-
-                  </motion.div>
-
-                )
-              )
-            }
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* ======================================
-          STATS
-          ====================================== */}
-
-      <section className="py-20 bg-slate-900 transition-all">
-
-        <div className="max-w-7xl mx-auto px-6">
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-
-            {
-              t.stats.map(
-                (
-                  s: any,
-                  i: number
-                ) => (
-
-                  <div
-                    key={i}
-                    className="border-l-4 border-green-500 pl-10 py-2"
-                  >
-
-                    <h2 className="text-5xl font-black text-white mb-2 tracking-tighter italic">
-
-                      {
-                        s.val
-                      }
-
-                    </h2>
-
-                    <p className="text-[11px] font-black text-green-500 uppercase tracking-[0.4em] italic">
-
-                      {
-                        s.lab
-                      }
-
-                    </p>
-
-                  </div>
-
-                )
-              )
-            }
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* ======================================
-          FEATURES
-          ====================================== */}
-
-      <section className="py-32 bg-white dark:bg-slate-950">
-
-        <div className="max-w-7xl mx-auto px-6">
-
-          <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-
-            <div className="max-w-xl">
-
-              <h2 className="text-5xl lg:text-6xl font-black mb-6 text-slate-900 dark:text-white uppercase italic tracking-tighter">
-
-                Why Choose Us?
+                {t.welfareTitle}
 
               </h2>
 
-              <p className="text-xl text-slate-500 dark:text-slate-400 font-medium">
+              <p className="text-slate-600 dark:text-slate-400 mt-2 font-medium">
 
-                We provide more than just banking. We build long-term relationships based on trust and mutual growth.
+                {t.welfareSub}
 
               </p>
 
             </div>
 
-
             <button
               onClick={() =>
-                onNavigate(
-                  'rates'
-                )
+                onNavigate('contact')
               }
-              className="text-green-600 font-black flex items-center gap-3 hover:gap-5 transition-all uppercase tracking-[0.2em] text-sm italic group"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-green-600 hover:bg-green-700 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-green-600/20 self-start md:self-auto"
             >
 
-              Check Rates
+              <PhoneCall size={16} />
 
-              <ArrowRight
-                size={20}
-                className="group-hover:translate-x-1 transition-transform"
-              />
+              {t.inquireBtn}
 
             </button>
 
           </div>
 
 
-          <div className="grid md:grid-cols-3 gap-10">
+          <div className="grid md:grid-cols-3 gap-8">
 
-            {
-              t.features.map(
-                (
-                  f: any,
-                  i: number
-                ) => (
+            {t.welfareList.map(
+              (
+                item: {
+                  icon: React.ReactNode;
+                  title: string;
+                  desc: string;
+                },
+                idx: number
+              ) => (
 
-                  <motion.div
-                    whileHover={{
-                      y: -10
-                    }}
-                    key={i}
-                    className="p-12 rounded-[3rem] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group hover:bg-green-600 transition-all duration-500 shadow-lg"
-                  >
+                <div
+                  key={idx}
+                  className="p-8 rounded-[2rem] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg"
+                >
 
-                    <div className="w-16 h-16 rounded-[1.5rem] bg-white dark:bg-slate-800 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-white transition-all shadow-md">
+                  <div className="w-12 h-12 rounded-2xl bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center mb-5">
 
-                      <CheckCircle2
-                        className="text-green-600"
-                        size={32}
-                      />
+                    {item.icon}
 
-                    </div>
+                  </div>
 
+                  <h3 className="text-xl font-black text-slate-900 dark:text-white mb-2">
 
-                    <h3 className="text-2xl font-black mb-5 text-slate-900 dark:text-white group-hover:text-white transition-colors uppercase italic tracking-tight">
+                    {item.title}
 
-                      {
-                        f.title
-                      }
+                  </h3>
 
-                    </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
 
+                    {item.desc}
 
-                    <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed group-hover:text-green-50 transition-colors font-medium">
+                  </p>
 
-                      {
-                        f.desc
-                      }
+                </div>
 
-                    </p>
-
-                  </motion.div>
-
-                )
               )
-            }
+            )}
 
           </div>
 
@@ -1784,5 +1657,6 @@ export default function Home({
       </section>
 
     </div>
+
   );
 }
