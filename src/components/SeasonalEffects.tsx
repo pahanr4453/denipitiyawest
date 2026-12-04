@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 
 type Season = "winter" | "new-year" | "avurudu" | "vesak" | "none";
@@ -121,22 +120,50 @@ export default function SeasonalEffects() {
   };
 
   return (
-    <div className="seasonal-overlay" aria-hidden="true">
-      {particles.map((particle) => (
-        <span
-          key={particle.id}
-          className={`seasonal-particle ${particleClass[season]}`}
-          style={{
-            left: `${particle.left}%`,
-            fontSize: `${particle.size}px`,
-            animationDuration: `${particle.duration}s`,
-            animationDelay: `${particle.delay}s`,
-            opacity: particle.opacity,
-          }}
-        >
-          {particle.symbol}
-        </span>
-      ))}
-    </div>
+    <>
+      <style>{`
+        .seasonal-overlay {
+          position: fixed;
+          inset: 0;
+          pointer-events: none;
+          overflow: hidden;
+          z-index: 50;
+        }
+        .seasonal-particle {
+          position: fixed;
+          top: -10vh;
+          user-select: none;
+          pointer-events: none;
+          animation-name: seasonal-fall;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+        }
+        @keyframes seasonal-fall {
+          0% {
+            transform: translateY(-10vh) rotate(0deg);
+          }
+          100% {
+            transform: translateY(110vh) rotate(360deg);
+          }
+        }
+      `}</style>
+      <div className="seasonal-overlay" aria-hidden="true">
+        {particles.map((particle) => (
+          <span
+            key={particle.id}
+            className={`seasonal-particle ${particleClass[season]}`}
+            style={{
+              left: `${particle.left}%`,
+              fontSize: `${particle.size}px`,
+              animationDuration: `${particle.duration}s`,
+              animationDelay: `${particle.delay}s`,
+              opacity: particle.opacity,
+            }}
+          >
+            {particle.symbol}
+          </span>
+        ))}
+      </div>
+    </>
   );
 }
